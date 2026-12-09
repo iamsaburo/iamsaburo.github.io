@@ -1,26 +1,23 @@
 content:
   - name: blocks
-    label: SABURO™ | Корисне
+    label: "SABURO™ | Корисне"
     type: collection
     path: _blocks
-    format: yaml-frontmatter
     fields:
       - name: title
-        label: Назва
+        label: Заголовок
         type: string
         required: true
       - name: slug
-        label: Посилання
+        label: Слаг
         type: string
         required: true
       - name: order
         label: Порядок
         type: number
-        required: false
       - name: hidden
         label: Прихований
         type: boolean
-        required: false
         default: false
       - name: image
         label: Зображення
@@ -29,20 +26,15 @@ content:
       - name: gif_image
         label: GIF
         type: string
-        required: false
       - name: webm_image
-        label: WebM (анімація)
+        label: WebM (відео)
         type: string
-        required: false
-        hint: "Шлях до WebM‑файлу, наприклад /webm/animation.webm"
       - name: back_url
-        label: URL кнопки "Назад"
+        label: URL кнопки «Назад»
         type: string
-        required: false
       - name: back_label
-        label: Назва кнопки "Назад"
+        label: Текст кнопки «Назад»
         type: string
-        required: false
       - name: categories
         label: Категорії
         type: select
@@ -50,48 +42,33 @@ content:
         options:
           multiple: true
           values:
-            - label: StreamElements
-              value: StreamElements
-            - label: Streamer.bot
-              value: Streamer.bot
-            - label: Twitch
-              value: Twitch
-            - label: YouTube
-              value: YouTube
-            - label: OBS
-              value: OBS
+            - StreamElements
+            - Streamer.bot
+            - Twitch
+            - YouTube
+            - OBS
       - name: tabs
         label: Вкладки
         type: object
         list: true
-        required: false
         fields:
           - name: id
             label: ID вкладки
             type: string
             required: true
-            hint: "наприклад, buttons"
           - name: icon
-            label: Іконка Material Ico
+            label: Іконка Material Icon
             type: string
-            required: false
-            hint: "наприклад, format_align_left"
           - name: svg_icon
             label: SVG-іконка (URL)
             type: string
-            required: false
-            hint: "наприклад, /svg/obs.svg"
           - name: label
             label: Назва вкладки
             type: string
             required: true
-            hint: "наприклад, Кнопки"
-      - name: embed_max_width
-        label: Макс. ширина вбудованих медіа
-        type: string
-        required: false
-        hint: "Наприклад, 600px або 80%"
+          - name: embed_max_width
+            label: Максимальна ширина вбудованого елемента
+            type: string
       - name: body
-        label: Вміст
-        type: markdown
-        required: false
+        label: Контент
+        type: rich-text
