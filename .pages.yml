@@ -9,7 +9,7 @@ content:
         type: string
         required: true
       - name: slug
-        label: Слаг
+        label: Посилання
         type: string
         required: true
       - name: order
@@ -47,6 +47,9 @@ content:
             - Twitch
             - YouTube
             - OBS
+      - name: embed_max_width
+        label: Максимальна ширина вбудованого елемента
+        type: string
       - name: tabs
         label: Вкладки
         type: object
