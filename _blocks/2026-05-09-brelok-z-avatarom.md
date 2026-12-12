@@ -1,7 +1,7 @@
 ---
 title: Брелок з аватаром
 slug: avatar-keychain
-order: 38
+order: 210
 hidden: false
 image: webp/avatar-keychain.webp
 webm_image: webm/avatar-keychain.webm

@@ -1,7 +1,7 @@
 ---
 title: Завдання
 slug: to-do
-order: 90
+order: 590
 hidden: false
 image: webp/to-do.webp
 webm_image: webm/to-do.webm

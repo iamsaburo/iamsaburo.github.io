@@ -1,7 +1,7 @@
 ---
 title: Горизонтальний чат
 slug: horizontal-chat
-order: 33
+order: 170
 hidden: false
 image: webp/horizontal-chat.webp
 webm_image: webm/horizontal-chat.webm

@@ -1,7 +1,7 @@
 ---
 title: Стаканчики
 slug: cup-game
-order: 58
+order: 410
 hidden: false
 image: webp/cup-game.webp
 webm_image: webp/cup-game.webp

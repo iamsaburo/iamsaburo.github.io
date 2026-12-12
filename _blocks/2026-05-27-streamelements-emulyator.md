@@ -1,7 +1,7 @@
 ---
 title: Емулятор StreamElements
 slug: se-emulator
-order: 48
+order: 330
 hidden: false
 image: webp/se-emulator.webp
 webm_image: webm/se-emulator.webm

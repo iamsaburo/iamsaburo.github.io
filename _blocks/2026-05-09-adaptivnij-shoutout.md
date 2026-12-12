@@ -1,7 +1,7 @@
 ---
 title: Адаптивний ShoutOut
 slug: adaptive-shoutout
-order: 29
+order: 150
 hidden: false
 image: webp/adaptive-shoutout.webp
 webm_image: webm/adaptive-shoutout.webm

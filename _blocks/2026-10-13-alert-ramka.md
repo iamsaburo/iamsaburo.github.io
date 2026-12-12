@@ -1,7 +1,7 @@
 ---
 title: Алерт-рамка
 slug: alert-frame
-order: 21
+order: 100
 hidden: false
 image: webp/alert-frame.webp
 webm_image: webm/alert-frame.webm

@@ -1,7 +1,7 @@
 ---
 title: Вертикальний чат
 slug: vertical-chat
-order: 36
+order: 190
 hidden: false
 image: webp/vertical-chat.webp
 webm_image: webm/vertical-chat.webm

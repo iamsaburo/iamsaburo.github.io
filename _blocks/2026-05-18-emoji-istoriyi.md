@@ -1,7 +1,7 @@
 ---
 title: Emoji історії
 slug: emoji-stories
-order: 78
+order: 520
 hidden: false
 image: webp/emoji-stories.webp
 webm_image: webm/emoji-stories.webm
