@@ -1,7 +1,7 @@
 ---
 title: Рандом завдання
 slug: random-challenge
-order: 390
+order: 210
 hidden: false
 image: webp/random-challenge.webp
 webm_image: webp/random-challenge.webp
