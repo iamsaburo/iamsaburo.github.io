@@ -3,8 +3,8 @@ title: Звукові Twitch емоути
 slug: twitch-sound-emotes
 order: 310
 hidden: false
-image: webp/Звукові Twitch Емоути.webp
-webm_image: webm/Звукові Twitch Емоути.webm
+image: webp/twitch-sound-emotes.webp
+webm_image: webm/twitch-sound-emotes.webm
 back_url: /
 categories:
   - StreamElements
@@ -13,7 +13,7 @@ categories:
 embed_max_width: 500px
 ---
 <video autoplay loop muted playsinline style="max-width:100%; border-radius:8px; display:block;">
-  <source src="webm/Звукові Twitch Емоути.webm" type="video/webm">
+  <source src="webm/twitch-sound-emotes.webm" type="video/webm">
 </video>
 
 ## 🥳 Звукові Twitch Емоути  `v26.7`
