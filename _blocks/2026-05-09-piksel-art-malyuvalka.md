@@ -3,8 +3,8 @@ title: Піксель-арт малювалка
 slug: chat-pixel-art
 order: 480
 hidden: false
-image: webp/chat_pixel_art.webp
-webm_image: webm/chat_pixel_art.webm
+image: webp/chat-pixel-art.webp
+webm_image: webm/chat-pixel-art.webm
 back_url: /
 categories:
   - StreamElements
@@ -13,7 +13,7 @@ categories:
 embed_max_width: 500px
 ---
 <video autoplay loop muted playsinline style="max-width:100%; border-radius:8px; display:block;">
-  <source src="webm/chat_pixel_art.webm" type="video/webm">
+  <source src="webm/chat-pixel-art.webm" type="video/webm">
 </video>
 
 ## 👾 Піксель-арт малювалка  `v1.0 (19.03.2026)`
