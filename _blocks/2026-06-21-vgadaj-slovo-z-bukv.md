@@ -3,15 +3,15 @@ title: Вгадай слово з букв
 slug: word-guesser
 order: 570
 hidden: false
-image: webp/word_guesser.webp
-webm_image: webm/word_guesser.webm
+image: webp/word-guesser.webp
+webm_image: webm/word-guesser.webm
 back_url: /
 categories:
   - StreamElements
   - Twitch
 embed_max_width: 500px
 ---
-![BETA](https://raw.githubusercontent.com/iamsaburo/iamsaburo.github.io/refs/heads/main/webp/word_guesser.webp)
+![BETA](https://raw.githubusercontent.com/iamsaburo/iamsaburo.github.io/refs/heads/main/webp/word-guesser.webp)
 
 ## 🆎 Вгадай слово з букв `v26.6 (beta)`
 
