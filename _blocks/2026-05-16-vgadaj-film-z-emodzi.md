@@ -3,8 +3,8 @@ title: Вгадай фільм з емодзі
 slug: emoji-movie-guesser
 order: 460
 hidden: false
-image: webp/emoji_movie_guesser.webp
-webm_image: webm/emoji_movie_guesser.webm
+image: webp/emoji-movie-guesser.webp
+webm_image: webm/emoji-movie-guesser.webm
 back_url: /
 categories:
   - StreamElements
@@ -13,7 +13,7 @@ categories:
 embed_max_width: 500px
 ---
 <video autoplay loop muted playsinline style="max-width:100%; border-radius:8px; display:block;">
-  <source src="webm/emoji_movie_guesser.webm" type="video/webm">
+  <source src="webm/emoji-movie-guesser.webm" type="video/webm">
 </video>
 
 ## 🎦 Вгадай фільм з емодзі `v1.1 (03.09.2025)`
