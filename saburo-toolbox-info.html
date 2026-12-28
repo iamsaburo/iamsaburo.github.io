@@ -1,0 +1,233 @@
+---
+title: Toolbox
+description: Безкоштовна програма для стрімерів. Віджети, ефекти для OBS і чат-бот в одній крихітній програмі.
+back_url: /
+video: webm/saburo-toolbox.webm
+poster: webp/toolbox-header.webp
+gallery: vertical-chat.webp,Звукові Twitch Емоути.webp,tamagotchi.webp,snowlayer.webp,alert-frame.webp,horizontal-chat.webp,avatar-keychain.webp,obs-multishader.webp,chat_pixel_art.webp,word_guesser.webp,emoji_movie_guesser.webp,catch-the-number.webp
+---
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SABURO™ | {{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <link rel="icon" href="{{ '/svg/favicon.svg' | relative_url }}" type="image/svg+xml">
+  {% include styles.html %}
+<style>
+@property --tbp-on{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes tbp-shift{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* ширина така сама, як у сітки віджетів на головній: 1060px */
+.tbp{--line:#272727;width:100%;max-width:1060px;margin:0 auto}
+.tbp h1{font-size:64px;font-weight:700;line-height:1.08;text-wrap:balance}
+.tbp h2{font-size:34px;font-weight:700;line-height:1.15;text-wrap:balance}
+.tbp h3{font-size:19px;font-weight:700;line-height:1.3}
+.tbp p{font-size:15px;line-height:1.55;color:#bdbdbd;text-wrap:pretty}
+.tbp-get{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:47px;padding:0 24px;border-radius:30px;background:var(--rainbow-bg);background-size:300% 300%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);color:#111;font-size:15.2px;font-weight:500;letter-spacing:.04em;line-height:1;white-space:nowrap;animation:tbp-shift 4s ease-in-out infinite alternate}
+.tbp-get::after{content:'';position:absolute;z-index:-1;inset:-6px;border-radius:inherit;background:var(--rainbow-bg);background-size:300% 300%;filter:blur(13px);opacity:.2;transition:opacity .25s}
+.tbp-get:hover::after{opacity:.5}
+.tbp-get:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* верх сторінки. Відео і картинка 1920 x 780, картки 960 x 400: усе показується цілим, без обрізання */
+.tbp-head{display:grid;justify-items:center;gap:20px;padding:64px 0 48px;text-align:center}
+.tbp-head h1{margin-top:4px}
+.tbp-logo{display:flex;align-items:center;gap:8px;line-height:1}
+.tbp-logo b{display:flex;gap:12px;margin-left:4px;font-size:17px;font-weight:500;letter-spacing:.06em}
+.tbp-logo i{font-style:normal;opacity:.35}
+.tbp .tbp-lead{font-size:19px;color:#d6d6d6}
+.tbp .tbp-fine{font-size:13.5px;letter-spacing:.03em;color:#adadad}
+.tbp-film{position:relative;aspect-ratio:1920/780;overflow:hidden;border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 1px var(--line)}
+.tbp-film video{position:absolute;inset:1px 1px 0;width:calc(100% - 2px);height:calc(100% - 1px);object-fit:cover;object-position:0 0;border-radius:13px 13px 0 0}
+.tbp-film::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(17,17,17,0) 55%,#111)}
+/* плитки */
+.tbp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.tbp-box{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:var(--r);background:var(--sur);box-shadow:0 0 0 1px var(--line)}
+.tbp-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-bottom:10px;border-radius:10px;background:#303030;color:#fff}
+.tbp-gal{grid-column:span 2;padding-bottom:0}
+.tbp-gal h2{font-size:30px}
+.tbp-gal p{max-width:58ch;font-size:16px}
+.tbp-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start;height:290px;margin-top:auto;padding-top:20px;overflow:hidden;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.tbp-pics img{display:block;width:100%;height:auto;aspect-ratio:290/187;object-fit:cover;border-radius:8px}
+.tbp-big{font-size:68px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.tbp-big small{margin-left:8px;font-size:30px;letter-spacing:0}
+.tbp-big.low{margin-top:auto;padding-top:28px}
+.tbp-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tbp-card{padding:20px 20px 24px;border-radius:var(--r);background:var(--sur);box-shadow:0 0 0 1px var(--line)}
+.tbp-card img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.tbp-card h3{margin:20px 8px 0;font-size:21px}
+.tbp-card p{margin:5px 8px 0}
+/* кроки */
+.tbp-how{padding-top:88px}
+.tbp-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;list-style:none}
+.tbp-how li{display:grid;align-content:start;gap:8px;padding:24px;border-radius:var(--r);background:var(--sur);box-shadow:0 0 0 1px var(--line)}
+.tbp-how b{display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:10px;background:#303030;font-size:16px}
+/* низ сторінки: кнопка світить на літери */
+.tbp-end{--tbp-on:0;container-type:inline-size;position:relative;overflow:hidden;margin-top:88px;padding-top:32px;text-align:center;transition:--tbp-on .35s ease}
+.tbp-end:has(.tbp-get:hover),.tbp-end:has(.tbp-get:focus-visible),.tbp-end.lit{--tbp-on:1}
+.tbp-end h2{position:relative;z-index:2;font-size:44px}
+.tbp-lamp{position:relative;display:inline-block;margin-top:20px}
+.tbp-lamp::before{content:'';position:absolute;inset:-7px -10px;border-radius:40px;background:var(--rainbow-bg);background-size:300% 300%;filter:blur(26px);opacity:calc(var(--tbp-on)*.42);animation:tbp-shift 4s ease-in-out infinite alternate;pointer-events:none}
+.tbp-lamp{z-index:1}
+.tbp-end .tbp-get{background:#303030;box-shadow:none;color:#fff;animation:none;transition:color .35s ease}
+.tbp-end:has(.tbp-get:hover) .tbp-get,.tbp-end:has(.tbp-get:focus-visible) .tbp-get,.tbp-end.lit .tbp-get{color:#111}
+.tbp-end .tbp-get::after{display:none}
+.tbp-end .tbp-get::before{content:'';position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--rainbow-bg);background-size:300% 300%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);animation:tbp-shift 4s ease-in-out infinite alternate;opacity:var(--tbp-on)}
+.tbp-word{position:relative;height:.6166em;margin-top:32px;font-size:27.5cqi;font-weight:700;line-height:1;letter-spacing:-.045em;color:#1b1b1b;white-space:nowrap}
+.tbp-word>*{position:absolute;left:50%;top:-.13em;padding:0 .06em;transform:translateX(-50%);font-style:normal}
+.tbp-word .fill,.tbp-word i::before{background:var(--rainbow-bg);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tbp-shift 4s ease-in-out infinite alternate}
+.tbp-word .fill{opacity:calc(var(--tbp-on)*.34);-webkit-mask:radial-gradient(1.72em .86em at 50% -.02em,#000 12%,rgba(0,0,0,.42) 48%,transparent);mask:radial-gradient(1.72em .86em at 50% -.02em,#000 12%,rgba(0,0,0,.42) 48%,transparent)}
+.tbp-word i{opacity:calc(var(--tbp-on)*.56);-webkit-mask:radial-gradient(.89em .515em at 50% 0,#000 25%,rgba(0,0,0,.4) 58%,transparent);mask:radial-gradient(.89em .515em at 50% 0,#000 25%,rgba(0,0,0,.4) 58%,transparent)}
+.tbp-word i::before{content:'Toolbox';display:block;margin:0 -.06em;padding:0 .06em;-webkit-text-stroke:max(1.6px,.0086em) transparent}
+.tbp-word i.glow{opacity:calc(var(--tbp-on)*.28)}
+.tbp-word i.glow::before{filter:blur(.024em)}
+.tbp-page footer{margin-top:0}
+/* відступ від краю, коли екран вужчий за сторінку */
+@media(max-width:1091px){.tbp{padding:0 16px}}
+@media(max-width:900px){.tbp-end h2{font-size:38px}}
+/* телефон */
+@media(max-width:768px){
+  .tbp h1{font-size:40px}
+  .tbp-head{gap:16px;padding:40px 0 32px}
+  .tbp .tbp-lead{font-size:17px;text-wrap:balance}
+  .tbp-grid,.tbp-how ol,.tbp-cards{grid-template-columns:minmax(0,1fr);gap:16px}
+  .tbp-gal{grid-column:auto}
+  .tbp-box{padding:22px}
+  .tbp-gal{padding-bottom:0}
+  .tbp-gal h2,.tbp-how h2{font-size:27px}
+  .tbp-pics{grid-template-columns:repeat(3,1fr);gap:8px;height:215px}
+  .tbp-nums{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px 20px}
+  .tbp-nums .tbp-big{font-size:46px}
+  .tbp-nums .tbp-big small{margin-left:5px;font-size:22px}
+  .tbp-nums .tbp-big.low{margin:0;padding:0}
+  .tbp-nums h3{font-size:16px;white-space:nowrap}
+  .tbp-nums p{font-size:14px;line-height:1.45}
+  .tbp-fact,.tbp-how li{display:grid;grid-template-columns:40px minmax(0,1fr);align-content:start;gap:4px 16px;padding:20px}
+  .tbp-ic,.tbp-how b{grid-row:span 2;width:40px;height:40px;margin:0}
+  .tbp-card{padding:16px 16px 20px}
+  .tbp-how{padding-top:56px}
+  .tbp-end{margin-top:56px;padding-top:20px}
+  .tbp-end h2{font-size:34px}
+  .tbp-lamp{margin-top:14px}
+  .tbp-word{margin-top:24px}
+}
+@media(prefers-reduced-motion:reduce){.tbp *,.tbp *::before,.tbp *::after,.tbp-end{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="tbp-page">
+{% include navbar.html %}
+
+<main class="page-wrap">
+<div class="tbp">
+
+  <header class="tbp-head">
+    <div class="tbp-logo"><img src="{{ '/svg/logo_symbol.svg' | relative_url }}" width="26" height="26" alt=""><img src="{{ '/svg/logo_word-mark.svg' | relative_url }}" width="97" height="21" alt="SABURO"><b><i>|</i>Toolbox</b></div>
+    <h1>Прокачай свій стрім</h1>
+    <p class="tbp-lead">Віджети, ефекти для OBS і чат‑бот в одній крихітній програмі</p>
+    <a class="tbp-get" data-toolbox-download href="https://github.com/iamsaburo/saburo-toolbox/releases/latest"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg>Завантажити</a>
+    <p class="tbp-fine">Безкоштовно для учасників спільноти SABURO™<br>Windows 10/11</p>
+  </header>
+
+  <div class="tbp-film">
+    <video autoplay muted loop playsinline preload="metadata" poster="{{ page.poster | prepend: '/' | relative_url }}" aria-label="SABURO Toolbox у роботі">
+      <source src="{{ page.video | prepend: '/' | relative_url }}" type="video/webm">
+    </video>
+  </div>
+
+  <div class="tbp-grid">
+    <div class="tbp-box tbp-gal">
+      <h2>Галерея, яка постійно росте</h2>
+      <p>Чати, сповіщення, ігри для глядачів, фільтри й шейдери.<br>Натисніть «Встановити» і все готово.</p>
+      <div class="tbp-pics" aria-hidden="true">
+        {%- assign pics = page.gallery | split: "," -%}
+        {%- for pic in pics %}
+        <img src="{{ pic | prepend: '/webp/' | relative_url }}" width="775" height="500" loading="lazy" decoding="async" alt="">
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="tbp-box tbp-nums">
+      <div class="tbp-big">2,3<small>МБ</small></div>
+      <h3>Легка, як одне фото</h3>
+      <p>Стільки важить увесь архів. Розпакували, запустили, і вона вже біля годинника.</p>
+      <div class="tbp-big low">0<small>₴</small></div>
+      <h3>Безкоштовна</h3>
+      <p>Без реклами, платних версій і збору даних.</p>
+    </div>
+    <div class="tbp-box tbp-fact"><span class="tbp-ic"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m393-165 279-335H492l36-286-253 366h154l-36 255Zm-33-195H217q-18 0-26.5-16t2.5-31l338-488q8-11 20-15t24 1q12 5 19 16t5 24l-39 309h176q19 0 27 17t-4 32L388-66q-8 10-20.5 13T344-55q-11-5-17.5-16T322-95l38-265Zm113-115Z"/></svg></span><h3>Написана на Rust</h3><p>Швидка мова для економних програм. Усередині немає Electron чи прихованого браузера, тож ресурси лишаються грі та стріму.</p></div>
+    <div class="tbp-box tbp-fact"><span class="tbp-ic"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M473.5-303.5Q517-305 537-336l179-280q7-11-1.5-19.5T695-637L418-456q-30 20-32 64t21 67q23 23 66.5 21.5ZM478-799q45 0 94.5 12t97.5 39q11 7 15 19.31 4 12.31-4 23.5t-20.5 12.69Q648-691 636-697q-41-22-83.5-32T478-739q-140.48 0-239.24 100.22Q140-538.57 140-396.02 140-351 152.5-305q12.5 46 35.5 85h579q22-36 35-84t13-94q0-35-9-75.5T776-551q-7-11-5.5-24t12.5-20q10.64-8 23.32-4T825-583q23 45 35.5 89.5T875-404q2 60-12 113t-41 98q-12 23-25.5 28t-33.5 5H192q-17 0-33.5-8.5T134-193q-26-48-40-97.5T80-396q0-83 31.5-156.5t85.5-128Q251-735 323.68-767T478-799Zm-9 331Z"/></svg></span><h3>Реагує одразу</h3><p>Події Twitch летять напряму на ваш комп’ютер, без проміжних серверів. Там само працює чат‑бот і одразу відповідає в чаті.</p></div>
+    <div class="tbp-box tbp-fact"><span class="tbp-ic"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M484-80q-84 0-157.5-32t-128-86.5Q144-253 112-326.5T80-484q0-132 77.5-238T361-868q17-5 31 5t12 27q-7 88 23.5 169.5T521-522q63 63 145 94t170 24q17-2 26.5 13t4.5 32q-40 125-145.5 202T484-80Zm0-60q100 0 182-57t132-145q-90-8-173-41.5T478.5-480Q415-543 382-625.5T341-797q-88 48-144.5 130.5T140-484q0 143.33 100.33 243.67Q340.67-140 484-140Zm-6-340Z"/></svg></span><h3>Спить, коли не потрібна</h3><p>Жоден віджет не відкрито? Програма ні до чого не підключається і просто чекає.</p></div>
+    <div class="tbp-cards">
+      <div class="tbp-card"><img src="{{ '/webp/toolbox-card-style.webp' | relative_url }}" width="960" height="400" loading="lazy" decoding="async" alt="Вертикальний чат на стрімі"><h3>Твій стрім, твій стиль</h3><p>Кольори, шрифти, звуки й розміри. Налаштуйте віджет так, ніби його створили саме для вас</p></div>
+      <div class="tbp-card"><img src="{{ '/webp/toolbox-card-effects.webp' | relative_url }}" width="960" height="400" loading="lazy" decoding="async" alt="Скрипти для OBS у програмі SABURO Toolbox"><h3>Ефекти і фільтри для OBS</h3><p>Додайте картинці глибини, світла й настрою. Глядачі точно спитають, як ви це зробили</p></div>
+      <div class="tbp-card"><img src="{{ '/webp/toolbox-card-bot.webp' | relative_url }}" width="960" height="400" loading="lazy" decoding="async" alt="Команди чат-бота в програмі SABURO Toolbox"><h3>Чат-бот, який усе встигає</h3><p>Подякує за фолов, зробить кліп, видасть VIP за бали й розкаже жарт, поки ви граєте</p></div>
+      <div class="tbp-card"><img src="{{ '/webp/toolbox-card-updates.webp' | relative_url }}" width="960" height="400" loading="lazy" decoding="async" alt="Вікно оновлення програми SABURO Toolbox"><h3>Завжди свіжа версія</h3><p>Програма, віджети, скрипти й нові можливості чат‑бота оновлюються одним кліком</p></div>
+    </div>
+    <div class="tbp-box tbp-fact"><span class="tbp-ic"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M850.33-123q-5.33 0-10.83-2t-10.5-7L721-240H300q-24.75 0-42.37-17.63Q240-275.25 240-300v-80h440q24.75 0 42.38-17.63Q740-415.25 740-440v-280h80q24.75 0 42.38 17.62Q880-684.75 880-660v507q0 14-9.5 22t-20.17 8ZM140-425l75-75h405v-320H140v395Zm-30.33 103Q99-322 89.5-330q-9.5-8-9.5-22v-468q0-24.75 17.63-42.38Q115.25-880 140-880h480q24.75 0 42.38 17.62Q680-844.75 680-820v320q0 24.75-17.62 42.37Q644.75-440 620-440H240L131-331q-5 5-10.5 7t-10.83 2ZM140-500v-320 320Z"/></svg></span><h3>Twitch і YouTube разом</h3><p>Віджети, скрипти й чат‑бот підтримують обидві платформи. Стрімте, де зручно.</p></div>
+    <div class="tbp-box tbp-fact"><span class="tbp-ic"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M470.12-85q-4.56-1-9.12-3-139-47-220-168.5t-81-266.61V-719q0-19.26 10.88-34.66Q181.75-769.07 199-776l260-97q11-4 21-4t21 4l260 97q17.25 6.93 28.13 22.34Q800-738.26 800-719v195.89Q800-378 719-256.5T499-88q-4.56 2-9.12 3T480-84q-5.32 0-9.88-1Zm9.88-58q115-38 187.5-143.5T740-523v-196l-260-98-260 98v196q0 131 72.5 236.5T480-143Zm0-337Z"/></svg></span><h3>Не стежить</h3><p>Не збирає статистику й нікуди не надсилає ваш чат. Входи зберігає сама Windows.</p></div>
+    <div class="tbp-box tbp-fact"><span class="tbp-ic"><svg width="17" height="28" viewBox="-61 11 122 203" fill="currentColor" aria-hidden="true"><path d="M5.986 78.824a104.1 104.1 0 0 0 14.053 56.017A55 55 0 0 1 6.82 205.478 20 20 0 0 0 0 212.5a20 20 0 0 0-6.82-7.022 55 55 0 0 1-13.22-70.637A104.1 104.1 0 0 0-5.985 78.824l-1.6-45.26A30.1 30.1 0 0 1 0 12.5a30.1 30.1 0 0 1 7.585 21.063zM5 193.624a45 45 0 0 0 6.396-53.754A114 114 0 0 1 0 112.734a114 114 0 0 1-11.396 27.136A45 45 0 0 0-5 193.625V162.5H5z"/><path d="M27.78 75.175A62.65 62.65 0 0 1 60 27.5v145H0l-5-10a22.5 22.5 0 0 1 17.561-21.951l14.634-3.293a10 10 0 1 0-4.427-19.504zm5.998 34.354a20 20 0 0 1-4.388 37.483l-14.634 3.293A12.5 12.5 0 0 0 5 162.5h45V48.265a52.65 52.65 0 0 0-12.284 28.038zM42 122.5h10v10H42z"/><path transform="scale(-1 1)" d="M27.78 75.175A62.65 62.65 0 0 1 60 27.5v145H0l-5-10a22.5 22.5 0 0 1 17.561-21.951l14.634-3.293a10 10 0 1 0-4.427-19.504zm5.998 34.354a20 20 0 0 1-4.388 37.483l-14.634 3.293A12.5 12.5 0 0 0 5 162.5h45V48.265a52.65 52.65 0 0 0-12.284 28.038zM42 122.5h10v10H42z"/></svg></span><h3>Українською</h3><p>Від першої кнопки до останньої підказки все рідною мовою.</p></div>
+  </div>
+
+  <section class="tbp-how">
+    <h2>Три кроки до першого віджета</h2>
+    <ol>
+    <li><b>1</b><h3>Завантажте й запустіть</h3><p>Розпакуйте архів у будь-яку теку. Встановлювати нічого не треба, права адміністратора теж.</p></li>
+    <li><b>2</b><h3>Підключіть канал</h3><p>Увійдіть через Twitch і підтвердьте, що ви в спільноті SABURO™ у Telegram або Discord.</p></li>
+    <li><b>3</b><h3>Додайте віджет в OBS</h3><p>Натисніть «Встановити», скопіюйте посилання і вставте його в OBS як джерело «Браузер».</p></li>
+    </ol>
+  </section>
+
+  <section class="tbp-end">
+    <h2>Наступний стрім буде яскравим</h2>
+    <div class="tbp-lamp"><a class="tbp-get" data-toolbox-download href="https://github.com/iamsaburo/saburo-toolbox/releases/latest"><svg width="22" height="22" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z"/></svg>Завантажити</a></div>
+    <div class="tbp-word" aria-hidden="true"><i class="glow"></i><i></i><span>Toolbox</span><span class="fill">Toolbox</span></div>
+  </section>
+
+</div>
+</main>
+
+{% include footer.html %}
+<script>
+(function () {
+  var root = document.querySelector('.tbp');
+
+  /* Телефон: мишки немає, тож кнопка внизу загоряється, коли до неї догортали */
+  var end = root.querySelector('.tbp-end');
+  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { end.classList.toggle('lit', e[e.length - 1].isIntersecting); }, { threshold: .6 }).observe(end);
+  }
+  /* Для тих, хто вимкнув анімації в системі, відео стоїть на паузі */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var film = root.querySelector('video');
+    film.removeAttribute('autoplay');
+    film.pause();
+  }
+
+  /* Кнопка «Завантажити»: бере адресу найновішого архіву з того самого списку, який читає програма.
+     Якщо список не відкрився, веде на сторінку релізів (адреса в href кнопки). */
+  var link = null;
+  function newest() {
+    if (!link) link = fetch('https://raw.githubusercontent.com/iamsaburo/saburo-toolbox/main/manifest.json')
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (m) {
+        var u = m.app.windows.url;
+        if (u.indexOf('https://github.com/iamsaburo/saburo-toolbox/releases/download/') !== 0) throw 0;
+        return u;
+      })
+      .catch(function () { link = null; return ''; });
+    return link;
+  }
+  root.querySelectorAll('[data-toolbox-download]').forEach(function (a) {
+    ['pointerenter', 'touchstart', 'focus'].forEach(function (n) { a.addEventListener(n, newest, { passive: true }); });
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      var late = new Promise(function (ok) { setTimeout(function () { ok(''); }, 3000); });
+      Promise.race([newest(), late]).then(function (u) { location.href = u || a.href; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

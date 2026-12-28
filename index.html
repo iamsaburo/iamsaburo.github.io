@@ -23,6 +23,7 @@ title: "Корисне"
 </div>
 
 <div id="blockContainer" class="block-grid">
+  {% include toolbox-strip.html %}
   {% for block in sorted_blocks %}
   <a href="{{ block.slug | append: '-info' | prepend: '/' | relative_url }}" class="block-card" data-categories="{{ block.categories | join: ',' }}">
     <div class="image-wrapper">
