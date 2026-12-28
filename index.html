@@ -12,7 +12,7 @@ title: "Корисне"
 
 <div class="filter-wrap">
   <div class="filter-bar" id="filterBar">
-    <button class="filter-btn active" data-category="all">Dсі</button>
+    <button class="filter-btn active" data-category="all">Всі</button>
     {% for cat in site.data.category_icons %}
     <button class="filter-btn" data-category="{{ cat.category }}">
       <img src="{{ cat.icon | relative_url }}" width="20" height="20" alt="{{ cat.label }}">
