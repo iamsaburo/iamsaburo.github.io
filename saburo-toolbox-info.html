@@ -4,7 +4,6 @@ description: Безкоштовна програма для стрімерів. 
 back_url: /
 video: webm/saburo-toolbox.webm
 poster: webp/toolbox-header.webp
-gallery: vertical-chat.webp,Звукові Twitch Емоути.webp,tamagotchi.webp,snowlayer.webp,alert-frame.webp,horizontal-chat.webp,avatar-keychain.webp,obs-multishader.webp,chat_pixel_art.webp,word_guesser.webp,emoji_movie_guesser.webp,catch-the-number.webp
 ---
 <!DOCTYPE html>
 <html lang="uk">
@@ -49,8 +48,9 @@ gallery: vertical-chat.webp,Звукові Twitch Емоути.webp,tamagotchi.w
 .tbp-gal{grid-column:span 2;padding-bottom:0}
 .tbp-gal h2{font-size:30px}
 .tbp-gal p{max-width:58ch;font-size:16px}
-.tbp-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start;height:290px;margin-top:auto;padding-top:20px;overflow:hidden;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
-.tbp-pics img{display:block;width:100%;height:auto;aspect-ratio:290/187;object-fit:cover;border-radius:8px}
+/* одна картинка 1288 x 540, показується цілою */
+.tbp-gal p{margin-bottom:12px}
+.tbp-gal img{display:block;width:100%;height:auto;margin-top:auto}
 .tbp-big{font-size:68px;font-weight:700;line-height:1;letter-spacing:-.02em}
 .tbp-big small{margin-left:8px;font-size:30px;letter-spacing:0}
 .tbp-big.low{margin-top:auto;padding-top:28px}
@@ -78,7 +78,7 @@ gallery: vertical-chat.webp,Звукові Twitch Емоути.webp,tamagotchi.w
 .tbp-word{position:relative;height:.6166em;margin-top:32px;font-size:27.5cqi;font-weight:700;line-height:1;letter-spacing:-.045em;color:#1b1b1b;white-space:nowrap}
 .tbp-word>*{position:absolute;left:50%;top:-.13em;padding:0 .06em;transform:translateX(-50%);font-style:normal}
 .tbp-word .fill,.tbp-word i::before{background:var(--rainbow-bg);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tbp-shift 4s ease-in-out infinite alternate}
-.tbp-word .fill{opacity:calc(var(--tbp-on)*.34);-webkit-mask:radial-gradient(1.72em .86em at 50% -.02em,#000 12%,rgba(0,0,0,.42) 48%,transparent);mask:radial-gradient(1.72em .86em at 50% -.02em,#000 12%,rgba(0,0,0,.42) 48%,transparent)}
+.tbp-word .fill{opacity:calc(var(--tbp-on)*.42);-webkit-mask:radial-gradient(1.72em .86em at 50% -.02em,#000 12%,rgba(0,0,0,.42) 48%,transparent);mask:radial-gradient(1.72em .86em at 50% -.02em,#000 12%,rgba(0,0,0,.42) 48%,transparent)}
 .tbp-word i{opacity:calc(var(--tbp-on)*.56);-webkit-mask:radial-gradient(.89em .515em at 50% 0,#000 25%,rgba(0,0,0,.4) 58%,transparent);mask:radial-gradient(.89em .515em at 50% 0,#000 25%,rgba(0,0,0,.4) 58%,transparent)}
 .tbp-word i::before{content:'Toolbox';display:block;margin:0 -.06em;padding:0 .06em;-webkit-text-stroke:max(1.6px,.0086em) transparent}
 .tbp-word i.glow{opacity:calc(var(--tbp-on)*.28)}
@@ -97,7 +97,6 @@ gallery: vertical-chat.webp,Звукові Twitch Емоути.webp,tamagotchi.w
   .tbp-box{padding:22px}
   .tbp-gal{padding-bottom:0}
   .tbp-gal h2,.tbp-how h2{font-size:27px}
-  .tbp-pics{grid-template-columns:repeat(3,1fr);gap:8px;height:215px}
   .tbp-nums{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px 20px}
   .tbp-nums .tbp-big{font-size:46px}
   .tbp-nums .tbp-big small{margin-left:5px;font-size:22px}
@@ -140,12 +139,7 @@ gallery: vertical-chat.webp,Звукові Twitch Емоути.webp,tamagotchi.w
     <div class="tbp-box tbp-gal">
       <h2>Галерея, яка постійно росте</h2>
       <p>Чати, сповіщення, ігри для глядачів, фільтри й шейдери.<br>Натисніть «Встановити» і все готово.</p>
-      <div class="tbp-pics" aria-hidden="true">
-        {%- assign pics = page.gallery | split: "," -%}
-        {%- for pic in pics %}
-        <img src="{{ pic | prepend: '/webp/' | relative_url }}" width="775" height="500" loading="lazy" decoding="async" alt="">
-        {%- endfor %}
-      </div>
+      <img src="{{ '/webp/toolbox-gallery.webp' | relative_url }}" width="1288" height="540" decoding="async" alt="Віджети й скрипти з галереї SABURO Toolbox">
     </div>
     <div class="tbp-box tbp-nums">
       <div class="tbp-big">2,3<small>МБ</small></div>

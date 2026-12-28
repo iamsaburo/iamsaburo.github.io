@@ -2,8 +2,12 @@
   Смуга SABURO Toolbox на головній сторінці.
   Підключається одним рядком в index.html, одразу після blockContainer.
 
-  show = "all"     смуга видна лише на фільтрі «Усі»
-  show = "always"  смуга видна на кожному фільтрі
+  Смуга видна лише на першій сторінці.
+  show = "all"     лише на фільтрі «Всі»
+  show = "always"  на кожному фільтрі
+
+  Сила світла, коли навести на кнопку: чотири числа --light-... одразу нижче, від 0 до 1.
+  Менше число = слабше світло, 0 = вимкнено.
 {%- endcomment -%}
 {%- assign show = "all" -%}
 <style>
@@ -14,8 +18,18 @@
 @keyframes tbx-lamp{from{background-position:var(--p) calc(var(--y) + 47px)}to{background-position:calc(var(--p) - 366px) var(--y)}}
 .tbx-slot{grid-column:1/-1;min-width:0}
 .tbx-slot[hidden]{display:none}
-.tbx{--tbx-on:0;--tbx-b:1;--n:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;height:276px;overflow:hidden;border-radius:var(--r);background:var(--sur);box-shadow:0 0 0 1px rgba(255,255,255,.08);line-height:1.45;transition:--tbx-on .35s ease;animation:tbx-breathe 4s ease-in-out infinite alternate paused}
+.tbx{
+  --light-left:.26;   /* лівий край панелі */
+  --light-line:.5;    /* лінія під кнопкою, над темною частиною */
+  --light-dark:.08;   /* відблиск на темній частині під кнопкою */
+  --light-block:.24;  /* край вибраного пункту */
+}
+.tbx{--tbx-on:0;--tbx-b:1;--n:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;height:276px;overflow:hidden;border-radius:var(--r);background:var(--sur);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 30px rgba(0,0,0,.45);line-height:1.45;transition:--tbx-on .35s ease;animation:tbx-breathe 4s ease-in-out infinite alternate paused}
 .tbx:has(.tbx-get:hover),.tbx:has(.tbx-get:focus-visible),.tbx:has(.tbx-get:active){--tbx-on:1;animation-play-state:running}
+/* уся панель веде на сторінку програми, крім «Завантажити» і пунктів унизу */
+.tbx-all{position:absolute;z-index:1;inset:0}
+.tbx-top,.tbx-bar{pointer-events:none}
+.tbx-get,.tbx-more,.tbx-tab{pointer-events:auto}
 .tbx-top{position:relative;z-index:2;flex:1;padding:24px 32px 0}
 .tbx-logo{display:flex;align-items:center;gap:8px;line-height:1}
 .tbx-logo b{display:flex;gap:12px;margin-left:4px;font-size:17px;font-weight:500;letter-spacing:.06em}
@@ -38,12 +52,12 @@
 .tbx-l{position:absolute;pointer-events:none;background:var(--rainbow-bg);background-size:549px 141px;animation:tbx-lamp 4s ease-in-out infinite alternate;opacity:calc(var(--tbx-on)*var(--s))}
 .tbx-l.soft{opacity:calc(var(--tbx-on)*var(--s)*var(--tbx-b))}
 .tbx-air{--p:0px;--y:-47px;--s:.4;z-index:1;left:32px;top:132px;width:183px;height:47px;border-radius:30px;transform:scale(1.16,1.3);filter:blur(24px)}
-.tbx-side{--p:0px;--y:18px;--s:.55;z-index:3;left:0;top:56px;width:1px;height:176px;-webkit-mask:linear-gradient(transparent,#000,transparent);mask:linear-gradient(transparent,#000,transparent)}
-.tbx-side.soft{--p:14px;--s:.16;left:-14px;width:28px;-webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent)}
-.tbx-line{--p:22px;--y:-94px;--s:1;left:10px;top:-1px;width:227px;height:1px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)}
-.tbx-line.soft{--y:-80px;--s:.2;top:-14px;height:28px;-webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent)}
+.tbx-side{--p:0px;--y:18px;--s:var(--light-left);z-index:3;left:0;top:56px;width:1px;height:176px;-webkit-mask:linear-gradient(transparent,#000,transparent);mask:linear-gradient(transparent,#000,transparent)}
+.tbx-side.soft{--p:14px;--s:calc(var(--light-left)*.3);left:-14px;width:28px;-webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent)}
+.tbx-line{--p:22px;--y:-94px;--s:var(--light-line);left:10px;top:-1px;width:227px;height:1px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)}
+.tbx-line.soft{--y:-80px;--s:calc(var(--light-line)*.2);top:-14px;height:28px;-webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.3) 45%,transparent)}
 .tbx-leak{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.tbx-leak .tbx-l{--p:0px;--y:-94px;--s:.17;left:24px;top:-26px;width:200px;height:44px;border-radius:30px;filter:blur(20px)}
+.tbx-leak .tbx-l{--p:0px;--y:-94px;--s:var(--light-dark);left:24px;top:-26px;width:200px;height:44px;border-radius:30px;filter:blur(20px)}
 .tbx-lit::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;background:var(--rainbow-bg);background-size:549px 141px;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tbx-lamp 4s ease-in-out infinite alternate;opacity:var(--tbx-on)}
 h2.tbx-lit::after{--p:0px;--y:-16px;opacity:calc(var(--tbx-on)*.75);-webkit-mask:radial-gradient(250px 46px at 91px 112%,#000 20%,transparent);mask:radial-gradient(250px 46px at 91px 112%,#000 20%,transparent)}
 .tbx-more .tbx-lit::after{--p:-199px;--y:-60px;-webkit-mask:linear-gradient(90deg,#000 10%,transparent 75%);mask:linear-gradient(90deg,#000 10%,transparent 75%)}
@@ -61,9 +75,9 @@ h2.tbx-lit::after{--p:0px;--y:-16px;opacity:calc(var(--tbx-on)*.75);-webkit-mask
 .tbx-pill,.tbx-edge span{position:absolute;left:8px;top:8px;bottom:8px;width:calc((100% - 34px)/4);transform:translateX(calc(var(--n)*(100% + 6px)));transition:transform .16s cubic-bezier(.3,0,.1,1)}
 .tbx-pill{border-radius:11px;background:var(--sur2)}
 .tbx-edge{position:absolute;inset:0;pointer-events:none;-webkit-mask:radial-gradient(330px 80px at 124px -14px,#000 10%,transparent);mask:radial-gradient(330px 80px at 124px -14px,#000 10%,transparent)}
-.tbx-edge .tbx-l{--p:calc(24px - var(--n)*262px);--y:-94px;--s:.42;inset:0;padding:1px;border-radius:11px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tbx-edge .tbx-l{--p:calc(24px - var(--n)*262px);--y:-94px;--s:var(--light-block);inset:0;padding:1px;border-radius:11px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .tbx-edge .blur{filter:blur(4px)}
-.tbx-edge .tbx-l.soft{--s:.3;padding:3px}
+.tbx-edge .tbx-l.soft{--s:calc(var(--light-block)*.7);padding:3px}
 /* телефон і планшет: картинка зверху з відступами, як у віджетів, логотип заходить на неї знизу */
 @media(max-width:768px){
   .tbx{height:auto}
@@ -94,6 +108,7 @@ h2.tbx-lit::after{--p:0px;--y:-16px;opacity:calc(var(--tbx-on)*.75);-webkit-mask
     <picture class="tbx-pic"><source media="(max-width:768px)" srcset="{{ '/webp/toolbox-phone-scripts.webp' | relative_url }}"><img src="{{ '/webp/toolbox-strip-scripts.webp' | relative_url }}" decoding="async" alt="Галерея скриптів для OBS у програмі SABURO Toolbox"></picture>
     <picture class="tbx-pic"><source media="(max-width:768px)" srcset="{{ '/webp/toolbox-phone-bot.webp' | relative_url }}"><img src="{{ '/webp/toolbox-strip-bot.webp' | relative_url }}" decoding="async" alt="Команди чат-бота в програмі SABURO Toolbox"></picture>
   </div>
+  <a class="tbx-all" href="{{ '/saburo-toolbox-info' | relative_url }}" tabindex="-1" aria-hidden="true"></a>
   <span class="tbx-l soft tbx-side" aria-hidden="true"></span>
   <span class="tbx-l tbx-side" aria-hidden="true"></span>
   <div class="tbx-top">
@@ -144,10 +159,19 @@ h2.tbx-lit::after{--p:0px;--y:-16px;opacity:calc(var(--tbx-on)*.75);-webkit-mask
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(root);
   start();
 
-  /* Смуга видна лише на «Усі» (див. show на початку файлу) */
-  if (slot.dataset.show === 'all') document.querySelectorAll('.filter-btn').forEach(function (b) {
-    b.addEventListener('click', function () { slot.hidden = b.dataset.category !== 'all'; });
-  });
+  /* Смуга видна лише на першій сторінці і, якщо show = "all", лише на фільтрі «Всі» */
+  function rule() {
+    var bar = document.getElementById('filterBar'), nums = document.getElementById('pagination');
+    function where() {
+      var f = bar && bar.querySelector('.filter-btn.active'), p = nums && nums.querySelector('.page-num.active');
+      slot.hidden = !!(p && p.dataset.page !== '1') || !!(slot.dataset.show === 'all' && f && f.dataset.category !== 'all');
+    }
+    [bar, nums].forEach(function (el) {
+      if (el) new MutationObserver(where).observe(el, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    where();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rule); else rule();
 
   /* Кнопка «Завантажити»: бере адресу найновішого архіву з того самого списку, який читає програма.
      Якщо список не відкрився, веде на сторінку релізів (адреса в href кнопки). */
