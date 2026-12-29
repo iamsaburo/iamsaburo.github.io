@@ -34,7 +34,7 @@ embed_max_width: 500px
     <img src="https://raw.githubusercontent.com/iamsaburo/iamsaburo.github.io/refs/heads/main/webp/rec_yoriquest.webp" alt="Botolich" style="width: 150px; height: 150px; object-fit: cover; border-radius: 3px;">
     <div style="flex: 1; min-width: 200px;">
       <h3 style="margin: 0 0 0.5rem 0; font-weight: 700;">Yoriquest</h3>
-      <p style="margin: 0 0 1rem 0;">Сервіс замовлення музики для Twitch-стрімерів. Глядачі пишуть у чаті назву чи посилання з YouTube, Spotify або Apple Music, і бот додає їх у чергу.</p>
+      <p style="margin: 0 0 1rem 0;">Бот, плеєр і віджет для музики на Twitch-стрімі. Глядач замовляє трек, бот знаходить його і ставить у чергу, а віджет в OBS показує, що звучить.</p>
       <a class="btn-saburo" data-visual="pill" data-icon-position="after" data-icon-visual="arrow_outward" href="https://yoriquest.io/" target="_blank" rel="noopener noreferrer" style="--btn-w:auto; --btn-h:40px; --radius:6px;">
         <span class="btn-label">Перейти на сайт</span>
         <span class="material-icons-round btn-icon-visual">arrow_outward</span>
